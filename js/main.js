@@ -255,4 +255,24 @@
       });
     });
   }
+  // 10. Interactive Inline YouTube Player (Click-to-Play Facade)
+  var videoShells = Array.prototype.slice.call(document.querySelectorAll('.video-shell'));
+  videoShells.forEach(function (shell) {
+    var posterBtn = shell.querySelector('.video-poster');
+    if (!posterBtn) return;
+
+    posterBtn.addEventListener('click', function () {
+      var videoId = shell.getAttribute('data-video-id');
+      var title = shell.getAttribute('data-title') || 'YouTube video player';
+
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+
+      shell.innerHTML = '';
+      shell.appendChild(iframe);
+    });
+  });
 })();
